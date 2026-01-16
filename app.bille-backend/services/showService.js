@@ -23,7 +23,6 @@ class ShowService {
             };
         }
 
-        // ➕ uniquement les nouveaux shifts
         const shiftsToCreate = shifts.filter((shift) => shift.idShift === null);
 
         await this.createShiftsForShow(showId, shiftsToCreate);
