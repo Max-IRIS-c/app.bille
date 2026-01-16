@@ -1,7 +1,6 @@
 const Shift = require("../models/shift");
 const ShiftAsUser = require("../models/shiftAsUser");
 const User = require("../models/user");
-const { Op } = require("sequelize");
 
 class ShiftService {
     static async createShift({
