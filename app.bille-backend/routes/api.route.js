@@ -1,56 +1,59 @@
-const express = require("express");
-const userController = require("../controllers/userController");
-const showController = require("../controllers/showController");
-const shiftController = require("../controllers/shiftController");
-const recapController = require("../controllers/recapController");
-const extraTimeController = require("../controllers/extraTimeController");
+import { Router } from "express";
+import UserController from "../controllers/userController";
+import ShowController from "../controllers/showController";
+import ShiftController from "../controllers/shiftController";
+import { get } from "../controllers/recapController";
+import ExtraTimeController from "../controllers/extraTimeController";
 
-const router = express.Router();
+const router = Router();
 
 /*************
  * USER ROUTES
  *************/
-router.get("/users", userController.getAll);
-router.get("/users/:id", userController.getOne);
-router.post("/users", userController.create);
-router.put("/users/:id", userController.update);
-router.delete("/users/:id", userController.delete);
-router.put("/users/reset/:id", userController.reset);
+router.get("/users", UserController.getAll);
+router.get("/users/:id", UserController.getOne);
+router.post("/users", UserController.create);
+router.put("/users/:id", UserController.update);
+router.delete("/users/:id", UserController.delete);
+router.put("/users/reset/:id", UserController.reset);
 
 /*******************
  * EXTRA TIME ROUTES
  *******************/
 router.delete(
     "/deleteUserToExtraTime/:id",
-    extraTimeController.deleteUserToExtraTime
+    ExtraTimeController.deleteUserToExtraTime
 );
 router.post(
     "/subscribeUserToExtraTime",
-    extraTimeController.subscribeUserToExtraTime
+    ExtraTimeController.subscribeUserToExtraTime
 );
 
 /*************
  * SHOW ROUTES
  *************/
-router.post("/show/update", showController.update);
-router.post("/show/responsable", showController.setResponsable);
+router.post("/shows/update/:id/updateShifts", ShowController.updateShifts);
+router.post("/show/responsable", setResponsable);
 
 /**************
  * SHIFT ROUTES
  **************/
-router.post("/api/shifts", shiftController.create);
-router.get("/api/shifts", shiftController.getAll);
-router.get("/api/shifts/:id", shiftController.getOne);
-router.put("/api/shifts/:id", shiftController.update);
-router.delete("/api/shifts/:id", shiftController.delete);
+router.post("/api/shifts", ShiftController.create);
+router.get("/api/shifts", ShiftController.getAll);
+router.get("/api/shifts/:id", ShiftController.getOne);
+router.put("/api/shifts/:id", ShiftController.update);
+router.delete("/api/shifts/:id", ShiftController.delete);
 
 // Nested routes for assigning/removing users to/from shifts
-router.post("/api/shifts/:id/assign", shiftController.assignUser);
-router.delete("/api/shifts/:id/remove/:userId", shiftController.removeUser);
+router.post("/api/shifts/:id/assign", ShiftController.assignUserToShift);
+router.delete(
+    "/api/shifts/:id/remove/:userId",
+    ShiftController.removeUserFromShift
+);
 
 /**************
  * RECAP ROUTES
  **************/
-router.get("/recap", recapController.get);
+router.get("/recap", get);
 
-module.exports = router;
+export default router;

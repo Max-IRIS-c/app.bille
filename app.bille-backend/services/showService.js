@@ -1,5 +1,5 @@
-const Shift = require("../models/shift");
-const ShiftAsUser = require("../models/shiftAsUser");
+import { findAll, destroy, create } from "../models/shift";
+import { destroy as _destroy, create as _create } from "../models/shiftAsUser";
 
 class ShowService {
     static async updateShifts(showId, showStatus, shifts) {
@@ -35,7 +35,7 @@ class ShowService {
        ========================= */
 
     static async destroyAllShiftsOfShow(idShow) {
-        const shifts = await Shift.findAll({
+        const shifts = await findAll({
             where: { fkLaBilleShow: idShow },
             attributes: ["idShift"],
             raw: true,
@@ -44,12 +44,12 @@ class ShowService {
         const shiftIds = shifts.map((s) => s.idShift);
 
         if (shiftIds.length > 0) {
-            await ShiftAsUser.destroy({
+            await _destroy({
                 where: { idShift: shiftIds },
             });
         }
 
-        await Shift.destroy({
+        await destroy({
             where: { fkLaBilleShow: idShow },
         });
     }
@@ -59,7 +59,7 @@ class ShowService {
 
         await Promise.all(
             shiftArray.map(async (shift) => {
-                const createdShift = await Shift.create({
+                const createdShift = await create({
                     fkLaBilleShow: idShow,
                     type: shift.type || "normal",
                     startTime: shift.startTime,
@@ -71,7 +71,7 @@ class ShowService {
                 if (Array.isArray(shift.users) && shift.users.length > 0) {
                     await Promise.all(
                         shift.users.map((user) =>
-                            ShiftAsUser.create({
+                            _create({
                                 idShift: createdShift.idShift,
                                 idUser: user.idUser,
                                 type: "normal",
@@ -84,4 +84,4 @@ class ShowService {
     }
 }
 
-module.exports = ShowService;
+export default ShowService;

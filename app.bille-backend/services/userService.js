@@ -1,13 +1,13 @@
-const User = require("../models/user");
-const { Op } = require("sequelize");
-const { generateRandomPassword } = require("../helpers/password.helper");
-const { validateUserInput } = require("../helpers/userValidation.helper");
+import { findOne, create, findAll } from "../models/user";
+import { Op } from "sequelize";
+import { generateRandomPassword } from "../helpers/password.helper";
+import { validateUserInput } from "../helpers/userValidation.helper";
 
 class UserService {
     static async createUser(data) {
         const { login, firstname, adminLevel } = validateUserInput(data);
 
-        const existingUser = await User.findOne({
+        const existingUser = await findOne({
             where: { login, status: true },
         });
 
@@ -17,7 +17,7 @@ class UserService {
 
         const passwordConnexion = generateRandomPassword();
 
-        const user = await User.create({
+        const user = await create({
             login,
             firstname,
             adminLevel,
@@ -41,7 +41,7 @@ class UserService {
                       "isAlreadyConnected",
                   ];
 
-        return User.findAll({
+        return findAll({
             where: { status: true, login: { [Op.ne]: "admin" } },
             attributes,
             order: [["firstname", "ASC"]],
@@ -54,7 +54,7 @@ class UserService {
             throw { status: 400, message: "bad_data" };
         }
 
-        const user = await User.findOne({
+        const user = await findOne({
             where: { idUser: id, status: true },
             attributes: [
                 "idUser",
@@ -74,7 +74,7 @@ class UserService {
     }
 
     static async updateUser(id, data) {
-        const user = await User.findOne({
+        const user = await findOne({
             where: { idUser: id, status: true },
         });
 
@@ -91,7 +91,7 @@ class UserService {
     }
 
     static async deleteUser(id) {
-        const user = await User.findOne({
+        const user = await findOne({
             where: { idUser: id, status: true },
         });
 
@@ -104,7 +104,7 @@ class UserService {
     }
 
     static async resetUser(id) {
-        const user = await User.findOne({
+        const user = await findOne({
             where: { idUser: id, status: true },
         });
 
@@ -120,4 +120,4 @@ class UserService {
     }
 }
 
-module.exports = UserService;
+export default UserService;

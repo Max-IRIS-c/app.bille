@@ -1,6 +1,10 @@
-const Shift = require("../models/shift");
-const ShiftAsUser = require("../models/shiftAsUser");
-const User = require("../models/user");
+import { create, findAll, findOne } from "../models/shift";
+import {
+    findOne as _findOne,
+    count as _count,
+    create as _create,
+} from "../models/shiftAsUser";
+import { findOne as __findOne } from "../models/user";
 
 class ShiftService {
     static async createShift({
@@ -14,7 +18,7 @@ class ShiftService {
         if (!fkShow || !type || !maxUsers || !startTime || !endTime) {
             throw { status: 400, msg: "Missing required data" };
         }
-        const newShift = await Shift.create({
+        const newShift = await create({
             fkLaBilleShow: fkShow,
             type,
             maxUsers,
@@ -28,7 +32,7 @@ class ShiftService {
     static async getAllShifts(fkShow) {
         const where = {};
         if (fkShow) where.fkLaBilleShow = fkShow;
-        const shifts = await Shift.findAll({
+        const shifts = await findAll({
             where,
             order: [["startTime", "ASC"]],
             raw: true,
@@ -37,7 +41,7 @@ class ShiftService {
     }
 
     static async getShiftById(idShift) {
-        const shift = await Shift.findOne({ where: { idShift } });
+        const shift = await findOne({ where: { idShift } });
         if (!shift) throw { status: 404, msg: "Shift not found" };
         return shift;
     }
@@ -60,18 +64,18 @@ class ShiftService {
 
     static async assignUserToShift(idShift, idUser, type = "normal") {
         const shift = await this.getShiftById(idShift);
-        const user = await User.findOne({ where: { idUser } });
+        const user = await __findOne({ where: { idUser } });
         if (!user) throw { status: 404, msg: "User not found" };
 
-        const existing = await ShiftAsUser.findOne({
+        const existing = await _findOne({
             where: { idUser, idShift },
         });
         if (existing) throw { status: 400, msg: "User already assigned" };
 
-        const count = await ShiftAsUser.count({ where: { idShift } });
+        const count = await _count({ where: { idShift } });
         if (count >= shift.maxUsers) throw { status: 400, msg: "Shift full" };
 
-        const subscription = await ShiftAsUser.create({
+        const subscription = await _create({
             idShift,
             idUser,
             type,
@@ -80,7 +84,7 @@ class ShiftService {
     }
 
     static async removeUserFromShift(idShift, idUser) {
-        const assignment = await ShiftAsUser.findOne({
+        const assignment = await _findOne({
             where: { idUser, idShift },
         });
         if (!assignment) throw { status: 404, msg: "Assignment not found" };
@@ -88,4 +92,4 @@ class ShiftService {
     }
 }
 
-module.exports = ShiftService;
+export default ShiftService;
