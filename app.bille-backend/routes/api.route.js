@@ -1,9 +1,9 @@
 import { Router } from "express";
-import UserController from "../controllers/userController";
-import ShowController from "../controllers/showController";
-import ShiftController from "../controllers/shiftController";
-import { get } from "../controllers/recapController";
-import ExtraTimeController from "../controllers/extraTimeController";
+import UserController from "../controllers/userController.js";
+import ShowController from "../controllers/showController.js";
+import ShiftController from "../controllers/shiftController.js";
+import RecapController from "../controllers/recapController.js";
+import ExtraTimeController from "../controllers/extraTimeController.js";
 
 const router = Router();
 
@@ -33,7 +33,7 @@ router.post(
  * SHOW ROUTES
  *************/
 router.post("/shows/update/:id/updateShifts", ShowController.updateShifts);
-router.post("/show/responsable", setResponsable);
+// router.post("/show/responsable", setResponsable);
 
 /**************
  * SHIFT ROUTES
@@ -54,6 +54,6 @@ router.delete(
 /**************
  * RECAP ROUTES
  **************/
-router.get("/recap", get);
+// router.get("/recap", get);
 
 export default router;

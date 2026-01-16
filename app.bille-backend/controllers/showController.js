@@ -1,4 +1,4 @@
-import { updateShifts } from "../services/ShowService";
+import ShiftService from "../services/showService.js";
 
 export default class ShowController {
     /**
@@ -10,7 +10,11 @@ export default class ShowController {
             const { id } = req.params;
             const { showStatus, shifts } = req.body;
 
-            const result = await updateShifts(id, showStatus, shifts);
+            const result = await ShiftService.updateShifts(
+                id,
+                showStatus,
+                shifts
+            );
 
             return res.status(200).json({ status: result.result });
         } catch (err) {

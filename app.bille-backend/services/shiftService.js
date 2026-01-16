@@ -1,12 +1,8 @@
-import { create, findAll, findOne } from "../models/shift";
-import {
-    findOne as _findOne,
-    count as _count,
-    create as _create,
-} from "../models/shiftAsUser";
-import { findOne as __findOne } from "../models/user";
+import Shift from "../models/shift.js";
+import ShiftAsUser from "../models/shiftAsUser.js";
+import User from "../models/user.js";
 
-class ShiftService {
+export default class ShiftService {
     static async createShift({
         fkShow,
         type,
@@ -18,7 +14,7 @@ class ShiftService {
         if (!fkShow || !type || !maxUsers || !startTime || !endTime) {
             throw { status: 400, msg: "Missing required data" };
         }
-        const newShift = await create({
+        const newShift = await Shift.create({
             fkLaBilleShow: fkShow,
             type,
             maxUsers,
@@ -32,7 +28,7 @@ class ShiftService {
     static async getAllShifts(fkShow) {
         const where = {};
         if (fkShow) where.fkLaBilleShow = fkShow;
-        const shifts = await findAll({
+        const shifts = await Shift.findAll({
             where,
             order: [["startTime", "ASC"]],
             raw: true,
@@ -41,7 +37,7 @@ class ShiftService {
     }
 
     static async getShiftById(idShift) {
-        const shift = await findOne({ where: { idShift } });
+        const shift = await Shift.findOne({ where: { idShift } });
         if (!shift) throw { status: 404, msg: "Shift not found" };
         return shift;
     }
@@ -64,18 +60,18 @@ class ShiftService {
 
     static async assignUserToShift(idShift, idUser, type = "normal") {
         const shift = await this.getShiftById(idShift);
-        const user = await __findOne({ where: { idUser } });
+        const user = await User.findOne({ where: { idUser } });
         if (!user) throw { status: 404, msg: "User not found" };
 
-        const existing = await _findOne({
+        const existing = await ShiftAsUser.findOne({
             where: { idUser, idShift },
         });
         if (existing) throw { status: 400, msg: "User already assigned" };
 
-        const count = await _count({ where: { idShift } });
+        const count = await ShiftAsUser.count({ where: { idShift } });
         if (count >= shift.maxUsers) throw { status: 400, msg: "Shift full" };
 
-        const subscription = await _create({
+        const subscription = await ShiftAsUser.create({
             idShift,
             idUser,
             type,
@@ -91,5 +87,3 @@ class ShiftService {
         await assignment.destroy();
     }
 }
-
-export default ShiftService;

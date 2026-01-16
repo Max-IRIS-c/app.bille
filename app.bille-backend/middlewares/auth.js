@@ -1,8 +1,8 @@
-const jwt = require("jsonwebtoken");
-require("dotenv").config();
+import "dotenv/config";
+import jwt from "jsonwebtoken";
 
 // Middleware to verify the request token and allow passage if valid
-function authenticateToken(req, res, next) {
+export default function authenticateToken(req, res, next) {
     const authHeader = req.headers["authorization"];
     const token = authHeader && authHeader.split(" ")[1];
 
@@ -18,5 +18,3 @@ function authenticateToken(req, res, next) {
         next();
     });
 }
-
-module.exports = authenticateToken;

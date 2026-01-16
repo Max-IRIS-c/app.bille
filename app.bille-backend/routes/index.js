@@ -1,10 +1,10 @@
-const express = require("express");
-const authenticateToken = require("../middlewares/auth");
+import { Router } from "express";
+import authenticateToken from "../middlewares/auth.js";
 
-const authRoutes = require("./auth.routes");
-const apiRoutes = require("./api.routes");
+import authRoutes from "./auth.route.js";
+import apiRoutes from "./api.route.js";
 
-const router = express.Router();
+const router = Router();
 
 // Public routes
 router.use("/auth", authRoutes);
@@ -12,4 +12,4 @@ router.use("/auth", authRoutes);
 // Protected routes
 router.use("/api", authenticateToken, apiRoutes);
 
-module.exports = router;
+export default router;

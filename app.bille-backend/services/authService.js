@@ -1,6 +1,6 @@
 import { compare, hash } from "bcrypt";
-import { sign } from "jsonwebtoken";
-import User from "../models/user";
+import jwt from "jsonwebtoken";
+import User from "../models/user.js";
 
 const JWT_OPTIONS = { expiresIn: "24h" };
 
@@ -70,13 +70,13 @@ export default class AuthService {
             adminLevel: user.adminLevel,
         };
 
-        const accessToken = sign(
+        const accessToken = jwt.sign(
             payload,
             process.env.ACCESS_TOKEN_SECRET,
             JWT_OPTIONS
         );
 
-        const refreshToken = sign(
+        const refreshToken = jwt.sign(
             payload,
             process.env.REFRESH_TOKEN_SECRET,
             JWT_OPTIONS

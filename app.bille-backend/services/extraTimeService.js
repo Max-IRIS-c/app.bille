@@ -1,6 +1,6 @@
-import { findOne, create } from "../models/extraTime";
+import ExtraTime from "../models/extraTime.js";
 
-class ExtraTimeService {
+export default class ExtraTimeService {
     static async subscribeUser({ idUser, type, fkShow }) {
         if (!idUser || !type || !fkShow) {
             throw {
@@ -10,7 +10,7 @@ class ExtraTimeService {
         }
 
         // Verify if the user is already subscribed to this ExtraTime
-        const existing = await findOne({
+        const existing = await ExtraTime.findOne({
             where: {
                 fkUser: idUser,
                 fkLaBilleShow: fkShow,
@@ -42,7 +42,7 @@ class ExtraTimeService {
             };
         }
 
-        const extraTime = await findOne({
+        const extraTime = await ExtraTime.findOne({
             where: { idExtraTime: extraTimeId },
         });
 
@@ -57,5 +57,3 @@ class ExtraTimeService {
         return true;
     }
 }
-
-export default ExtraTimeService;

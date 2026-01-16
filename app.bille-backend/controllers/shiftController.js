@@ -1,12 +1,4 @@
-import {
-    createShift,
-    getAllShifts,
-    getShiftById,
-    updateShift,
-    deleteShift,
-    assignUserToShift,
-    removeUserFromShift,
-} from "../services/shiftService";
+import ShiftService from "../services/shiftService.js";
 
 export default class ShiftController {
     /**
@@ -17,7 +9,7 @@ export default class ShiftController {
             const { fkShow, type, maxUsers, startTime, endTime, indexForType } =
                 req.body;
 
-            const newShift = await createShift({
+            const newShift = await ShiftService.createShift({
                 fkShow,
                 type,
                 maxUsers,
@@ -41,7 +33,7 @@ export default class ShiftController {
     static async getAll(req, res) {
         try {
             const fkShow = req.query.fkShow;
-            const shifts = await getAllShifts(fkShow);
+            const shifts = await ShiftService.getAllShifts(fkShow);
             return res.status(200).json({ status: "success", data: shifts });
         } catch (err) {
             console.error(err);
@@ -54,7 +46,7 @@ export default class ShiftController {
      */
     static async getOne(req, res) {
         try {
-            const shift = await getShiftById(req.params.id);
+            const shift = await ShiftService.getShiftById(req.params.id);
             return res.status(200).json({ status: "success", data: shift });
         } catch (err) {
             console.error(err);
@@ -69,7 +61,10 @@ export default class ShiftController {
      */
     static async update(req, res) {
         try {
-            const updatedShift = await updateShift(req.params.id, req.body);
+            const updatedShift = await ShiftService.updateShift(
+                req.params.id,
+                req.body
+            );
             return res
                 .status(200)
                 .json({ status: "success", data: updatedShift });
@@ -102,7 +97,10 @@ export default class ShiftController {
     static async assignUserToShift(req, res) {
         try {
             const { idUser } = req.body;
-            const assigned = await assignUserToShift(req.params.id, idUser);
+            const assigned = await ShiftService.assignUserToShift(
+                req.params.id,
+                idUser
+            );
             return res.status(201).json({ status: "success", data: assigned });
         } catch (err) {
             console.error(err);
@@ -117,7 +115,10 @@ export default class ShiftController {
      */
     static async removeUserFromShift(req, res) {
         try {
-            await removeUserFromShift(req.params.id, req.params.userId);
+            await ShiftService.removeUserFromShift(
+                req.params.id,
+                req.params.userId
+            );
             return res.status(200).json({ status: "success" });
         } catch (err) {
             console.error(err);

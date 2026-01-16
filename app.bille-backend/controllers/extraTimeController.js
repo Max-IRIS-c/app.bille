@@ -1,4 +1,4 @@
-import { subscribeUser, unsubscribeUser } from "../services/ExtraTimeService";
+import ExtraTimeService from "../services/extraTimeService.js";
 
 export default class ExtraTimeController {
     /**
@@ -6,7 +6,7 @@ export default class ExtraTimeController {
      */
     static async subscribeUserToExtraTime(req, res) {
         try {
-            await subscribeUser(req.body);
+            await ExtraTimeService.subscribeUser(req.body);
 
             return res.status(201).json({ msg: "success" });
         } catch (err) {
@@ -23,7 +23,7 @@ export default class ExtraTimeController {
         try {
             const { id } = req.params;
 
-            await unsubscribeUser(id);
+            await ExtraTimeService.unsubscribeUser(id);
             return res.status(200).json({ msg: "success" });
         } catch (err) {
             return res.status(err.status || 500).json({

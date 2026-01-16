@@ -1,11 +1,4 @@
-import {
-    createUser,
-    getAllUsers,
-    getUserById,
-    updateUser,
-    deleteUser,
-    resetUser,
-} from "../services/UserService";
+import UserService from "../services/userService.js";
 
 export default class UserController {
     /**
@@ -13,7 +6,7 @@ export default class UserController {
      */
     static async create(req, res) {
         try {
-            const user = await createUser(req.body);
+            const user = await UserService.createUser(req.body);
             return res
                 .status(201)
                 .json({ msg: "Utilisateur créé avec succès", data: user });
@@ -30,7 +23,7 @@ export default class UserController {
      */
     static async getAll(req, res) {
         try {
-            const users = await getAllUsers(req.query.fields);
+            const users = await UserService.getAllUsers(req.query.fields);
             return res.status(200).json({ msg: "success", data: users });
         } catch {
             return res.status(500).json({ msg: "fail" });
@@ -42,7 +35,7 @@ export default class UserController {
      */
     static async getOne(req, res) {
         try {
-            const user = await getUserById(req.params.id);
+            const user = await UserService.getUserById(req.params.id);
             return res.status(200).json({ success: true, user });
         } catch (err) {
             return res
@@ -56,7 +49,7 @@ export default class UserController {
      */
     static async update(req, res) {
         try {
-            await updateUser(req.params.id, req.body);
+            await UserService.updateUser(req.params.id, req.body);
             return res.status(200).json({ msg: "success" });
         } catch (err) {
             return res
@@ -70,7 +63,7 @@ export default class UserController {
      */
     static async delete(req, res) {
         try {
-            await deleteUser(req.params.id);
+            await UserService.deleteUser(req.params.id);
             return res
                 .status(200)
                 .json({ msg: "Utilisateur désactivé avec succès" });
@@ -87,7 +80,7 @@ export default class UserController {
      */
     static async reset(req, res) {
         try {
-            await resetUser(req.params.id);
+            await UserService.resetUser(req.params.id);
             return res.status(200).json({ msg: "success" });
         } catch (err) {
             return res
