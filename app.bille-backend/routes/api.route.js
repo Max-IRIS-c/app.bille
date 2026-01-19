@@ -32,24 +32,24 @@ router.post(
 /*************
  * SHOW ROUTES
  *************/
-router.post("/api/shows", ShowController.create);
-router.post("/shows/update/:id/updateShifts", ShowController.updateShifts);
+router.post("/shows", ShowController.create);
 router.put("/shows/:id", ShowController.updateInformations);
+router.post("/shows/:id/updateShifts", ShowController.updateShifts);
 // router.post("/show/responsable", setResponsable);
 
 /**************
  * SHIFT ROUTES
  **************/
-router.post("/api/shifts", ShiftController.create);
-router.get("/api/shifts", ShiftController.getAll);
-router.get("/api/shifts/:id", ShiftController.getOne);
-router.put("/api/shifts/:id", ShiftController.update);
-router.delete("/api/shifts/:id", ShiftController.delete);
+router.post("/shifts", ShiftController.create);
+router.get("/shifts", ShiftController.getAll);
+router.get("/shifts/:id", ShiftController.getOne);
+router.put("/shifts/:id", ShiftController.update);
+router.delete("/shifts/:id", ShiftController.delete);
 
 // Nested routes for assigning/removing users to/from shifts
-router.post("/api/shifts/:id/assign", ShiftController.assignUserToShift);
+router.post("/shifts/:id/assign", ShiftController.assignUserToShift);
 router.delete(
-    "/api/shifts/:id/remove/:userId",
+    "/shifts/:id/remove/:userId",
     ShiftController.removeUserFromShift
 );
 
