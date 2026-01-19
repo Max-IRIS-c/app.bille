@@ -60,6 +60,32 @@ export default class ShowController {
                 .json({ status: "fail", msg: err.message || "error_system" });
         }
     }
+
+    /**
+     * GET /shows/status
+     * Query params: startDate, endDate
+     */
+    static async getShowStatus(req, res) {
+        try {
+            const { startDate, endDate } = req.query;
+
+            const showsStatus = ShowService.getShowStatusBetweenDates(
+                startDate,
+                endDate
+            );
+
+            return res.status(200).json({
+                status: "success",
+                data: showsStatus,
+            });
+        } catch (err) {
+            console.error(err);
+            return res.status(err.status || 500).json({
+                status: "error",
+                msg: err.message || "Internal error",
+            });
+        }
+    }
 }
 
 /**

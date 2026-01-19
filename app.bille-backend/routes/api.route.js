@@ -35,6 +35,7 @@ router.post(
 router.post("/shows", ShowController.create);
 router.put("/shows/:id", ShowController.updateInformations);
 router.post("/shows/:id/updateShifts", ShowController.updateShifts);
+router.get("/shows/status", ShowController.getShowStatus);
 // router.post("/show/responsable", setResponsable);
 
 /**************

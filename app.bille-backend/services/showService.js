@@ -92,15 +92,91 @@ export default class ShowService {
         return ShiftService.syncShifts(showId, receivedShifts);
     }
 
+    /**
+     * Get status of shows between two dates
+     * @param {string} startDate - format ISO
+     * @param {string} endDate - format ISO
+     * @returns {Array} list of shows with status, isShowFull, notes
+     */
+    static async getShowStatusBetweenDates(startDate, endDate) {
+        if (!startDate || !endDate) {
+            throw { status: 400, message: "Missing startDate or endDate" };
+        }
+
+        const shows = await LaBilleShow.findAll({
+            where: {
+                date: { [Op.between]: [startDate, endDate] },
+            },
+            include: [
+                {
+                    model: Shift,
+                    as: "shifts",
+                    required: false,
+                    include: [
+                        {
+                            model: User,
+                            as: "shiftUsers",
+                            required: false,
+                            through: { model: ShiftAsUser, attributes: [] },
+                        },
+                    ],
+                },
+                {
+                    model: User,
+                    as: "openingClosures",
+                    required: false,
+                    through: { model: ExtraTime, attributes: ["fkUser"] },
+                },
+            ],
+            attributes: ["laBilleShowId", "date", "status", "notes"],
+        });
+
+        if (!shows || shows.length === 0) return [];
+
+        const result = [];
+
+        for (const show of shows) {
+            result.push({
+                laBilleShowId: show.laBilleShowId,
+                date: show.date,
+                status: show.status,
+                isShowFull: ShowService._checkIfShowIsComplete(show.toJSON()),
+                notes: show.notes,
+            });
+        }
+
+        return result;
+    }
+
     /* =========================
        Helpers
     ========================= */
 
+    /**
+     * Helper to format date
+     * @param {*} date
+     * @returns
+     */
     static formatDate(date) {
         const d = new Date(date);
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(
             2,
             "0"
         )}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    /**
+     * Internal helper to check if all shifts are full
+     * @param {Object} show
+     * @returns {boolean}
+     */
+    static _checkIfShowIsComplete(show) {
+        if (show.status === "reunion" || show.status === "ferme") return true;
+
+        const unFullShift = (show.shifts || []).find(
+            (shift) => (shift.shiftUsers || []).length < shift.maxUsers
+        );
+
+        return !unFullShift;
     }
 }
