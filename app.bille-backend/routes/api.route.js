@@ -16,6 +16,7 @@ router.post("/users", UserController.create);
 router.put("/users/:id", UserController.update);
 router.delete("/users/:id", UserController.delete);
 router.put("/users/:id/reset", UserController.reset);
+router.get("/users/:id/upcomingShifts", UserController.getUpcomingShifts);
 
 /*******************
  * EXTRA TIME ROUTES

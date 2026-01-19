@@ -88,4 +88,25 @@ export default class UserController {
                 .json({ msg: err.message || "fail" });
         }
     }
+
+    /**
+     * GET /api/users/:id/upcomingShifts
+     * Get upcoming shifts for a specific user
+     */
+    static async getUpcomingShifts(req, res) {
+        try {
+            const idUser = req.params.id;
+            const shifts = UserService.getUpcomingShifts(idUser);
+
+            return res.status(200).json({
+                status: "success",
+                data: shifts,
+            });
+        } catch (err) {
+            console.error(err);
+            return res
+                .status(err.status || 500)
+                .json({ status: "error", msg: err.msg || "Internal error" });
+        }
+    }
 }
