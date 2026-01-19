@@ -32,7 +32,9 @@ router.post(
 /*************
  * SHOW ROUTES
  *************/
+router.post("/api/shows", ShowController.create);
 router.post("/shows/update/:id/updateShifts", ShowController.updateShifts);
+router.put("/shows/:id", ShowController.updateInformations);
 // router.post("/show/responsable", setResponsable);
 
 /**************
