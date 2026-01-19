@@ -75,7 +75,7 @@ export default class UserController {
     }
 
     /**
-     * PUT /api/users/reset/:id
+     * PUT /api/users/:id/reset
      * Reset password connexion (soft reset)
      */
     static async reset(req, res) {

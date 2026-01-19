@@ -15,7 +15,7 @@ router.get("/users/:id", UserController.getOne);
 router.post("/users", UserController.create);
 router.put("/users/:id", UserController.update);
 router.delete("/users/:id", UserController.delete);
-router.put("/users/reset/:id", UserController.reset);
+router.put("/users/:id/reset", UserController.reset);
 
 /*******************
  * EXTRA TIME ROUTES
