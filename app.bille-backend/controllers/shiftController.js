@@ -81,7 +81,7 @@ export default class ShiftController {
      */
     static async delete(req, res) {
         try {
-            await deleteShift(req.params.id);
+            await ShiftService.deleteShift(req.params.id);
             return res.status(200).json({ status: "success" });
         } catch (err) {
             console.error(err);
@@ -96,10 +96,11 @@ export default class ShiftController {
      */
     static async assignUserToShift(req, res) {
         try {
-            const { idUser } = req.body;
+            const { idUser, type } = req.body;
             const assigned = await ShiftService.assignUserToShift(
                 req.params.id,
-                idUser
+                idUser,
+                type
             );
             return res.status(201).json({ status: "success", data: assigned });
         } catch (err) {

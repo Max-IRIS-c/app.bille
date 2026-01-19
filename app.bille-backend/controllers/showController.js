@@ -1,48 +1,45 @@
-import ShiftService from "../services/showService.js";
 import ShowService from "../services/showService.js";
 
 export default class ShowController {
     /**
      * POST /api/shows
+     * Create or replace show by date
      */
     static async create(req, res) {
         try {
             const show = await ShowService.createOrReplaceShowByDate(req.body);
-            return res.status(200).json({ data: show });
+            return res.status(200).json({ status: "success", data: show });
         } catch (err) {
+            console.error(err);
             return res
                 .status(err.status || 500)
-                .json({ msg: err.message || "error_system" });
+                .json({ status: "fail", msg: err.message || "error_system" });
         }
     }
 
     /**
      * POST /api/shows/:id/updateShifts
-     * Modify shifts of a show
+     * Synchronize shifts of a show
      */
     static async updateShifts(req, res) {
         try {
             const { id } = req.params;
-            const { showStatus, shifts } = req.body;
+            const receivedShifts = req.body;
 
-            const result = await ShiftService.updateShifts(
-                id,
-                showStatus,
-                shifts
-            );
+            const result = await ShowService.syncShifts(id, receivedShifts);
 
-            return res.status(200).json({ status: result.result });
+            return res.status(200).json({ status: "success", data: result });
         } catch (err) {
             console.error(err);
-            return res.status(err.status || 500).json({
-                status: "fail",
-                msg: err.message || "error",
-            });
+            return res
+                .status(err.status || 500)
+                .json({ status: "fail", msg: err.message || "error" });
         }
     }
 
     /**
      * PUT /api/shows/:id
+     * Update show informations (responsable, status, notes)
      */
     static async updateInformations(req, res) {
         try {
@@ -55,12 +52,12 @@ export default class ShowController {
                 notes,
             });
 
-            return res.status(200).json(result);
+            return res.status(200).json({ status: "success", data: result });
         } catch (err) {
-            return res.status(err.status || 500).json({
-                status: "fail",
-                msg: err.message || "error_system",
-            });
+            console.error(err);
+            return res
+                .status(err.status || 500)
+                .json({ status: "fail", msg: err.message || "error_system" });
         }
     }
 }
