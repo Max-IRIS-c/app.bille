@@ -1,6 +1,21 @@
 import ShiftService from "../services/showService.js";
+import ShowService from "../services/showService.js";
 
 export default class ShowController {
+    /**
+     * POST /api/shows
+     */
+    static async create(req, res) {
+        try {
+            const show = await ShowService.createOrReplaceShowByDate(req.body);
+            return res.status(200).json({ data: show });
+        } catch (err) {
+            return res
+                .status(err.status || 500)
+                .json({ msg: err.message || "error_system" });
+        }
+    }
+
     /**
      * POST /api/shows/:id/updateShifts
      * Modify shifts of a show
@@ -25,4 +40,64 @@ export default class ShowController {
             });
         }
     }
+
+    /**
+     * PUT /api/shows/:id
+     */
+    static async updateInformations(req, res) {
+        try {
+            const { id } = req.params;
+            const { showResponsable, status, notes } = req.body;
+
+            const result = await ShowService.updateShowInformations(id, {
+                showResponsable,
+                status,
+                notes,
+            });
+
+            return res.status(200).json(result);
+        } catch (err) {
+            return res.status(err.status || 500).json({
+                status: "fail",
+                msg: err.message || "error_system",
+            });
+        }
+    }
 }
+
+/**
+ * Payload example for create show
+ */
+
+/*
+{
+  "date": "2024-10-31",
+  "status": "soirée",
+  "notes": null,
+  "soundEngineer": null,
+  "showResponsable": null,
+  "shifts": [
+    {
+      "type": "bar",
+      "maxUsers": 2,
+      "startTime": "22:00",
+      "endTime": "00:00",
+      "indexForType": 0
+    },
+    {
+      "type": "bar",
+      "maxUsers": 2,
+      "startTime": "00:00",
+      "endTime": "02:00",
+      "indexForType": 1
+    },
+    {
+      "type": "entrée",
+      "maxUsers": 2,
+      "startTime": "20:00",
+      "endTime": "22:00",
+      "indexForType": 0
+    }
+  ]
+}
+*/
