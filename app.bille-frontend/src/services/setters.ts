@@ -53,6 +53,24 @@ export default class SetRequests{
             return false
         }
     }
+    static async setRecurentDate(data: any){
+        try{
+            const url = `${IPadress()}/api/setRecurentDate` 
+            const request = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${getToken()}` 
+                },
+                credentials: 'include', 
+                body: JSON.stringify(data)
+            })
+            const response = await request.json()
+            return response.msg === 'success' ? true : false
+        }catch(error){
+            return false
+        }
+    }
     //***************************** set user in shift *************************************** */
     static async setUserToShift(idShift: number, idUser: number): Promise<boolean>{
         //

@@ -13,6 +13,7 @@ import UserAdministration from './pages/users-administration';
 import Login from './pages/login';
 import UserConnexion from './helpers/user-connexion';
 import Recap from './pages/recap';
+import Recurent from './pages/recurent'; 
 
 // Nouveau composant pour gérer conditionnellement le layout
 const AppContent: FunctionComponent = () => {
@@ -40,6 +41,7 @@ const AppContent: FunctionComponent = () => {
                   { myAdminLevel === 1 ? <li className="tab"><Link to="/planification">Planification</Link></li> : null }
                   { myAdminLevel === 1 ? <li className="tab"><Link to="/users">Utilisateurs</Link></li> : null }   
                   { myAdminLevel === 1 ? <li className="tab"><Link to="/recap">Récap</Link></li> : null}
+                  { myAdminLevel === 1 ? <li className="tab"><Link to="/recurent">Recurent</Link></li> : null}
                   <li className="tab"><Link to='/calendar'>Calendrier</Link></li>
                   <li className="tab"><Link to="/myInfos">Mes infos</Link></li>
                 </ul>
@@ -50,12 +52,13 @@ const AppContent: FunctionComponent = () => {
             { myAdminLevel === 1 ? <li><Link to="/planification">Planification</Link></li> : null }
             { myAdminLevel === 1 ? <li><Link to="/users">Utilisateurs</Link></li> : null }
             { myAdminLevel === 1 ? <li><Link to="/recap">Récap</Link></li> : null }
+            { myAdminLevel === 1 ? <li><Link to="/recap">Récap</Link></li> : null }
+            { myAdminLevel === 1 ? <li><Link to="/recurent">Recurent</Link></li> : null}
             <li><Link to="/calendar">Calendrier</Link></li>
             <li><Link to="/myInfos">Mes infos</Link></li>
           </ul>
         </>
       )}
-      
       <Routes> 
         <Route path="/" element={<Navigate to="/calendar" replace />} />
         <Route path="/calendar" element={<Calendar />} >
@@ -67,6 +70,7 @@ const AppContent: FunctionComponent = () => {
         <Route path='/users' element={<UserAdministration />} />
         <Route path="/login" element={<Login />} />
         <Route path='/recap' element={<Recap />} />
+        <Route path="/recurent" element={<Recurent />} />
       </Routes>
     </>
   );
