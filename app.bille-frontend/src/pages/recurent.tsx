@@ -1,11 +1,6 @@
-import React, { FunctionComponent, useEffect, useState } from 'react';
+import React, { FunctionComponent, useState } from 'react';
 import './css/recurent.css';
 import SetRequests from '../services/setters';
-
-type Holidays = {
-    startDate: string,
-    endDate: string
-}
 
 const nthOptions = [
     { value: 1, label: "1er" },
@@ -32,18 +27,7 @@ const Recurent: FunctionComponent = () => {
         const newYearSpecified = parseInt(e.target.value)
         if (newYearSpecified >= new Date().getFullYear()) setYearToPlanif(newYearSpecified)
     }
-    useEffect(() => {
-        setHolidays({ startDate: `${yearToPlanif}-01-01`, endDate: `${yearToPlanif}-01-02` })
-    }, [yearToPlanif])
-    // -------------------- gestion des période de fermeture/vacances--------------------------------
-    const [holidays, setHolidays] = useState<Holidays>({ startDate: `${yearToPlanif}-01-01`, endDate: `${yearToPlanif}-01-02` })
-    const handleChangeHolidays = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target
-        setHolidays((prevHoliday) => ({
-            ...prevHoliday,
-            [name]: value
-        }))
-    }
+
     const [nth, setNth] = useState(1);
     const [weekday, setWeekday] = useState(1);
     const [message, setMessage] = useState("");
