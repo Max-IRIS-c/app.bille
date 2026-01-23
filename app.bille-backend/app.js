@@ -47,6 +47,7 @@ require('./routes2/set-shift-update.js')(app)
 require('./routes2/set-shift-create.js')(app)
 require('./routes2/set-shift-delete.js')(app)
 require('./routes2/get-recap.js')(app)
+require('./routes2/update-recurent-date.js')(app)
 
 app.use('/api', apiRouter)
 

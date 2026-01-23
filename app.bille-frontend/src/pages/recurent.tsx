@@ -1,5 +1,6 @@
 import React, { FunctionComponent, useEffect, useState } from 'react';
 import './css/recurent.css';
+import SetRequests from '../services/setters';
 
 type Holidays = {
     startDate: string,
@@ -50,17 +51,23 @@ const Recurent: FunctionComponent = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        // TODO await fetch du backend /api/recurent
-
-        setMessage("La récurrence a été enregistrée !");
+        const dataToRecord : any = {
+            year: yearToPlanif,
+            nth,
+            weekday
+        }
+        window.alert("L'opération peut prendre un certain temps, ne bouges pas tu seras averti quand c'est bon!")
+        const submitData: boolean = await SetRequests.updateRecurentDate(dataToRecord)
+        const msg: string = submitData ? "La planification a bien été enregistrée" : "Oups, il y a eu un problème"
+        window.alert(msg)
     };
+
 
     return (
         <form onSubmit={handleSubmit}>
 
             <h2 id="recurent-title">Définir une récurrence mensuelle</h2>
 
-            {/* YEAR */}
             <h6>Année à planifier</h6>
             <div id="yearInput">
                 <input type="number" value={yearToPlanif} onChange={handleChangeYear} />

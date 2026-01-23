@@ -41,7 +41,7 @@ const AppContent: FunctionComponent = () => {
                   { myAdminLevel === 1 ? <li className="tab"><Link to="/planification">Planification</Link></li> : null }
                   { myAdminLevel === 1 ? <li className="tab"><Link to="/users">Utilisateurs</Link></li> : null }   
                   { myAdminLevel === 1 ? <li className="tab"><Link to="/recap">Récap</Link></li> : null}
-                  { myAdminLevel === 1 ? <li className="tab"><Link to="/recurent">Recurent</Link></li> : null}
+                  { myAdminLevel === 1 ? <li className="tab"><Link to="/recurent">Soirée récurente</Link></li> : null}
                   <li className="tab"><Link to='/calendar'>Calendrier</Link></li>
                   <li className="tab"><Link to="/myInfos">Mes infos</Link></li>
                 </ul>
@@ -52,8 +52,7 @@ const AppContent: FunctionComponent = () => {
             { myAdminLevel === 1 ? <li><Link to="/planification">Planification</Link></li> : null }
             { myAdminLevel === 1 ? <li><Link to="/users">Utilisateurs</Link></li> : null }
             { myAdminLevel === 1 ? <li><Link to="/recap">Récap</Link></li> : null }
-            { myAdminLevel === 1 ? <li><Link to="/recap">Récap</Link></li> : null }
-            { myAdminLevel === 1 ? <li><Link to="/recurent">Recurent</Link></li> : null}
+            { myAdminLevel === 1 ? <li><Link to="/recurent">Soirée récurente</Link></li> : null}
             <li><Link to="/calendar">Calendrier</Link></li>
             <li><Link to="/myInfos">Mes infos</Link></li>
           </ul>

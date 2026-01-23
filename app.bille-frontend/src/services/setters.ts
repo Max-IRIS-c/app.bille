@@ -53,9 +53,9 @@ export default class SetRequests{
             return false
         }
     }
-    static async setRecurentDate(data: any){
+    static async updateRecurentDate(data: any){
         try{
-            const url = `${IPadress()}/api/setRecurentDate` 
+            const url = `${IPadress()}/api/updateRecurentDate` 
             const request = await fetch(url, {
                 method: 'POST',
                 headers: {
