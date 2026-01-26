@@ -73,21 +73,21 @@ export default class AuthService {
         const accessToken = jwt.sign(
             payload,
             process.env.ACCESS_TOKEN_SECRET,
-            JWT_OPTIONS
+            JWT_OPTIONS,
         );
 
         const refreshToken = jwt.sign(
             payload,
             process.env.REFRESH_TOKEN_SECRET,
-            JWT_OPTIONS
+            JWT_OPTIONS,
         );
 
         return {
             status: "success_login",
             msg: "success_login",
             data: payload,
-            token: accessToken,
-            refresh: refreshToken,
+            // token: accessToken,
+            // refresh: refreshToken,
         };
     }
 }
