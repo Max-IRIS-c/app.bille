@@ -1,5 +1,5 @@
 #recurent-container {
-    width: 50%;
+    width: 40%;
     margin: auto;
     margin-top: 8vh;
     padding: 20px;
@@ -17,8 +17,8 @@
 #recurent-select-container {
     display: flex;
     justify-content: center;
-    gap: 1rem;
     margin-bottom: 20px;
+    text-align: center;
 }
 
 .recurent-select {
@@ -27,12 +27,15 @@
     border: none;
     font-size: 1rem;
     background-color: white;
-    color: #4a148c;
+    color: #000000;
     font-weight: bold;
-    width: 40%;
+    width: 20%; 
     text-align: center;
+    margin: 0 auto;
+    display: block; 
 }
 
 .recurent-select:hover {
     cursor: pointer;
 }
+

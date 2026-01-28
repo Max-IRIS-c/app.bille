@@ -48,7 +48,7 @@ const Recurent: FunctionComponent = () => {
 
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form id="recurent-container" onSubmit={handleSubmit}>
 
             <h2 id="recurent-title">Définir une récurrence mensuelle</h2>
 
