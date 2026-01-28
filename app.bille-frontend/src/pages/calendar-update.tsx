@@ -11,6 +11,29 @@ import UpdateExtraTime from '../components/calendar/calendar-update/shifts-conta
 import UserConnexion from '../helpers/user-connexion'
 import './css/calendar-details.css'
 
+/**
+* Composant React responsable UNIQUEMENT :
+* - de l’affichage de la page de mise à jour d’un show
+* - de la navigation
+* - de l’orchestration des données
+*
+* Toute la logique métier et les appels HTTP sont externalisés
+* conformément au cahier de charge.
+*/
+
+/*
+
+const CalendarUpdate: FunctionComponent = () => {
+  const { idShow } = useParams<{ idShow: string }>()
+  const navigate = useNavigate()
+
+  const [showInfos, setShowInfos] = useState<ShowHandler | null>(null)
+  const [openingExtra, setOpeningExtra] = useState<any[]>([])
+  const [closureExtra, setClosureExtra] = useState<any[]>([])
+  
+
+*/
+
 const CalendarUpdate: FunctionComponent = () => {
   const { idShow } = useParams<{ idShow: string }>()
   const navigate = useNavigate()
