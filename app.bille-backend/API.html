@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API Documentation</title>
+    <style>
+        :root {
+            --bg: #f8f7f3;
+            --ink: #1e1e1e;
+            --muted: #666;
+            --card: #ffffff;
+            --accent: #1f5fff;
+            --border: #e2e0d8;
+            --table-head: #f0efe9;
+            --code-bg: #111318;
+            --code-ink: #e7edf3;
+            --radius: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            background: radial-gradient(1200px 500px at 10% -10%, #fff6d5 0%, transparent 60%),
+                radial-gradient(1200px 600px at 120% -20%, #e6f2ff 0%, transparent 65%),
+                var(--bg);
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        header {
+            padding: 40px 20px 10px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 6px 0;
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 18px 8px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        h2 {
+            margin: 4px 0 12px;
+            font-size: 1.4rem;
+        }
+
+        h3 {
+            margin: 18px 0 10px;
+            font-size: 1.1rem;
+            color: var(--accent);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 14px;
+            font-size: 0.95rem;
+        }
+
+        th,
+        td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--table-head);
+            text-align: left;
+            font-weight: 600;
+        }
+
+        code,
+        pre {
+            font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+            font-size: 0.9rem;
+        }
+
+        code {
+            background: #f3f4f6;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: var(--code-ink);
+            padding: 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 8px 0 16px;
+        }
+
+        .note {
+            border-left: 4px solid var(--accent);
+            padding: 8px 12px;
+            background: #f4f7ff;
+            color: #1b2a57;
+            margin: 8px 0 14px;
+            border-radius: 6px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        @media (max-width: 720px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th,
+            td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>API Documentation</h1>
+        <p class="subtitle">Backend API reference split by controllers, services, and models.</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Controllers</h2>
+
+            <h3>AuthController</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>HTTP Method</th>
+                        <th>Endpoint</th>
+                        <th>Parameters</th>
+                        <th>Description</th>
+                        <th>HTTP Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Login</td>
+                        <td>POST</td>
+                        <td><code>/auth/login</code></td>
+                        <td>Body: <code>login</code> (string), <code>password</code> (string)</td>
+                        <td>Authenticate a user</td>
+                        <td>200 / 400</td>
+                    </tr>
+                    <tr>
+                        <td>Confirm first login</td>
+                        <td>POST</td>
+                        <td><code>/auth/login-confirm</code></td>
+                        <td>Body: <code>login</code> (string), <code>firstPassword</code>, <code>secondPassword</code>
+                        </td>
+                        <td>Confirm first login and set password</td>
+                        <td>200 / 400</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>UserController</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>HTTP Method</th>
+                        <th>Endpoint</th>
+                        <th>Parameters</th>
+                        <th>Description</th>
+                        <th>HTTP Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>List users</td>
+                        <td>GET</td>
+                        <td><code>/api/users</code></td>
+                        <td>Query: <code>fields</code> (optional: <code>minimal</code>)</td>
+                        <td>Get all active users</td>
+                        <td>200 / 500</td>
+                    </tr>
+                    <tr>
+                        <td>Get user</td>
+                        <td>GET</td>
+                        <td><code>/api/users/:id</code></td>
+                        <td>Path: <code>id</code> (int)</td>
+                        <td>Get user by id</td>
+                        <td>200 / 404</td>
+                    </tr>
+                    <tr>
+                        <td>Create user</td>
+                        <td>POST</td>
+                        <td><code>/api/users</code></td>
+                        <td>Body: <code>login</code>, <code>firstname</code>, <code>adminLevel</code></td>
+                        <td>Create a user</td>
+                        <td>201 / 400</td>
+                    </tr>
+                    <tr>
+                        <td>Update user</td>
+                        <td>PUT</td>
+                        <td><code>/api/users/:id</code></td>
+                        <td>Path: <code>id</code> + Body fields</td>
+                        <td>Update a user</td>
+                        <td>200 / 404</td>
+                    </tr>
+                    <tr>
+                        <td>Deactivate user</td>
+                        <td>DELETE</td>
+                        <td><code>/api/users/:id</code></td>
+                        <td>Path: <code>id</code></td>
+                        <td>Soft delete a user</td>
+                        <td>200 / 404</td>
+                    </tr>
+                    <tr>
+                        <td>Reset user</td>
+                        <td>PUT</td>
+                        <td><code>/api/users/:id/reset</code></td>
+                        <td>Path: <code>id</code></td>
+                        <td>Reset user password</td>
+                        <td>200 / 404</td>
+                    </tr>
+                    <tr>
+                        <td>User upcoming shifts</td>
+                        <td>GET</td>
+                        <td><code>/api/users/:id/upcomingShifts</code></td>
+                        <td>Path: <code>id</code></td>
+                        <td>Get upcoming shifts for user</td>
+                        <td>200 / 400</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>ShowController</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>HTTP Method</th>
+                        <th>Endpoint</th>
+                        <th>Parameters</th>
+                        <th>Description</th>
+                        <th>HTTP Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Create/replace show</td>
+                        <td>POST</td>
+                        <td><code>/api/shows</code></td>
+                        <td>Body: <code>date</code>, <code>status</code>, optional fields</td>
+                        <td>Create or replace show by date</td>
+                        <td>200 / 400</td>
+                    </tr>
+                    <tr>
+                        <td>Update show info</td>
+                        <td>PUT</td>
+                        <td><code>/api/shows/:id</code></td>
+                        <td>Path: <code>id</code> + Body fields</td>
+                        <td>Update show info</td>
+                        <td>200 / 404</td>
+                    </tr>
+                    <tr>
+                        <td>Update show shifts</td>
+                        <td>POST</td>
+                        <td><code>/api/shows/:id/updateShifts</code></td>
+                        <td>Path: <code>id</code>, Body: shifts arrays</td>
+                        <td>Sync shifts for show</td>
+                        <td>200 / 400</td>
+                    </tr>
+                    <tr>
+                        <td>Show status</td>
+                        <td>GET</td>
+                        <td><code>/api/shows/status</code></td>
+                        <td>Query: <code>startDate</code>, <code>endDate</code></td>
+                        <td>Show status between dates</td>
+                        <td>200 / 400</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>ShiftController</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>HTTP Method</th>
+                        <th>Endpoint</th>
+                        <th>Parameters</th>
+                        <th>Description</th>
+                        <th>HTTP Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>List shifts</td>
+                        <td>GET</td>
+                        <td><code>/api/shifts</code></td>
+                        <td>Query: <code>fkShow</code> (optional)</td>
+                        <td>Get shifts</td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td>Get shift</td>
+                        <td>GET</td>
+                        <td><code>/api/shifts/:id</code></td>
+                        <td>Path: <code>id</code></td>
+                        <td>Get shift by id</td>
+                        <td>200 / 404</td>
+                    </tr>
+                    <tr>
+                        <td>Create shift</td>
+                        <td>POST</td>
+                        <td><code>/api/shifts</code></td>
+                        <td>Body: shift fields</td>
+                        <td>Create shift</td>
+                        <td>201 / 400</td>
+                    </tr>
+                    <tr>
+                        <td>Update shift</td>
+                        <td>PUT</td>
+                        <td><code>/api/shifts/:id</code></td>
+                        <td>Path: <code>id</code> + Body fields</td>
+                        <td>Update shift</td>
+                        <td>200 / 404</td>
+                    </tr>
+                    <tr>
+                        <td>Delete shift</td>
+                        <td>DELETE</td>
+                        <td><code>/api/shifts/:id</code></td>
+                        <td>Path: <code>id</code></td>
+                        <td>Delete shift</td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td>Assign user to shift</td>
+                        <td>POST</td>
+                        <td><code>/api/shifts/:id/assign</code></td>
+                        <td>Path: <code>id</code>, Body: <code>idUser</code>, <code>type</code></td>
+                        <td>Assign user to shift</td>
+                        <td>201 / 400 / 404</td>
+                    </tr>
+                    <tr>
+                        <td>Remove user from shift</td>
+                        <td>DELETE</td>
+                        <td><code>/api/shifts/:id/remove/:userId</code></td>
+                        <td>Path: <code>id</code>, <code>userId</code></td>
+                        <td>Remove user from shift</td>
+                        <td>200 / 404</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>ExtraTimeController</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>HTTP Method</th>
+                        <th>Endpoint</th>
+                        <th>Parameters</th>
+                        <th>Description</th>
+                        <th>HTTP Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Subscribe extra time</td>
+                        <td>POST</td>
+                        <td><code>/api/subscribeUserToExtraTime</code></td>
+                        <td>Body: <code>idUser</code>, <code>type</code>, <code>fkShow</code></td>
+                        <td>Subscribe user to extra time</td>
+                        <td>201 / 400</td>
+                    </tr>
+                    <tr>
+                        <td>Unsubscribe extra time</td>
+                        <td>DELETE</td>
+                        <td><code>/api/deleteUserToExtraTime/:id</code></td>
+                        <td>Path: <code>id</code></td>
+                        <td>Unsubscribe user from extra time</td>
+                        <td>200 / 404</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>RecapController</h3>
+            <p>No implemented endpoints.</p>
+        </section>
+
+        <section class="card">
+            <h2>Services</h2>
+            <h3>AuthService</h3>
+            <ul>
+                <li><code>login({ login, password })</code>: validates credentials and returns auth payload or first
+                    login status.</li>
+                <li><code>confirmFirstLogin({ login, firstPassword, secondPassword })</code>: sets real password and
+                    returns auth payload.</li>
+            </ul>
+
+            <h3>UserService</h3>
+            <ul>
+                <li><code>createUser(data)</code>: validates data, creates user, generates temporary password.</li>
+                <li><code>getAllUsers(fields)</code>: returns user list (minimal or full).</li>
+                <li><code>getUserById(id)</code>: returns one user or throws not found.</li>
+                <li><code>updateUser(id, data)</code>: updates user fields.</li>
+                <li><code>deleteUser(id)</code>: soft-deletes a user.</li>
+                <li><code>resetUser(id)</code>: resets login state and password.</li>
+                <li><code>getUpcomingShifts(idUser)</code>: returns upcoming shows with shifts for a user.</li>
+            </ul>
+
+            <h3>ShowService</h3>
+            <ul>
+                <li><code>createOrReplaceShowByDate(payload)</code>: deletes existing show by date and recreates it with
+                    shifts.</li>
+                <li><code>updateShowInformations(showId, data)</code>: updates responsable/status/notes.</li>
+                <li><code>syncShifts(showId, receivedShifts)</code>: delegates to ShiftService.</li>
+                <li><code>getShowStatusBetweenDates(startDate, endDate)</code>: returns status list between dates.</li>
+            </ul>
+
+            <h3>ShiftService</h3>
+            <ul>
+                <li><code>createShift(payload)</code>: creates a shift.</li>
+                <li><code>getAllShifts(fkShow?)</code>: lists shifts (optional show filter).</li>
+                <li><code>getShiftById(idShift)</code>: returns one shift or throws.</li>
+                <li><code>updateShift(idShift, data)</code>: updates shift fields.</li>
+                <li><code>deleteShift(idShift)</code>: deletes shift.</li>
+                <li><code>assignUserToShift(idShift, idUser, type?)</code>: assigns user to shift.</li>
+                <li><code>removeUserFromShift(idShift, idUser)</code>: removes assignment.</li>
+                <li><code>syncShifts(showId, receivedShifts)</code>: deletes/updates/creates shifts based on payload.
+                </li>
+            </ul>
+
+            <h3>ExtraTimeService</h3>
+            <ul>
+                <li><code>subscribeUser({ idUser, type, fkShow })</code>: subscribes user to extra time.</li>
+                <li><code>unsubscribeUser(extraTimeId)</code>: deletes subscription by id.</li>
+            </ul>
+
+            <h3>RecapService</h3>
+            <p>No implemented methods.</p>
+        </section>
+
+        <section class="card">
+            <h2>Models</h2>
+            <h3>User</h3>
+            <p>Fields: <code>idUser</code>, <code>firstname</code>, <code>login</code>, <code>password</code>,
+                <code>status</code>, <code>adminLevel</code>, <code>passwordConnexion</code>,
+                <code>isAlreadyConnected</code>.
+            </p>
+
+            <h3>LaBilleShow</h3>
+            <p>Fields: <code>laBilleShowId</code>, <code>soundEngineer</code>, <code>showResponsable</code>,
+                <code>notes</code>, <code>status</code>, <code>date</code>.
+            </p>
+
+            <h3>Shift</h3>
+            <p>Fields: <code>idShift</code>, <code>fkLaBilleShow</code>, <code>type</code>, <code>maxUsers</code>,
+                <code>startTime</code>, <code>endTime</code>, <code>indexForType</code>.
+            </p>
+
+            <h3>ShiftAsUser</h3>
+            <p>Fields: <code>idShiftAsUser</code>, <code>idUser</code>, <code>idShift</code>, <code>type</code>.</p>
+
+            <h3>ExtraTime</h3>
+            <p>Fields: <code>idExtraTime</code>, <code>fkUser</code>, <code>fkLaBilleShow</code>, <code>type</code>.</p>
+        </section>
+
+        <section class="card">
+            <h2>How to use them ?</h2>
+            <div class="note">All <code>/api/*</code> routes require <code>Authorization: Bearer &lt;token&gt;</code>.
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>cURL Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Login</td>
+                        <td><code>curl -X POST "http://localhost:3000/auth/login" -H "Content-Type: application/json" -d '{"login":"jdoe","password":"secret"}'</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Confirm first login</td>
+                        <td><code>curl -X POST "http://localhost:3000/auth/login-confirm" -H "Content-Type: application/json" -d '{"login":"jdoe","firstPassword":"secret","secondPassword":"secret"}'</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>List users</td>
+                        <td><code>curl -X GET "http://localhost:3000/api/users" -H "Authorization: Bearer &lt;token&gt;"</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Create user</td>
+                        <td><code>curl -X POST "http://localhost:3000/api/users" -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" -d '{"login":"jdoe","firstname":"Jane","adminLevel":1}'</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Create show</td>
+                        <td><code>curl -X POST "http://localhost:3000/api/shows" -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" -d '{"date":"2024-10-31","status":"soirée"}'</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Create shift</td>
+                        <td><code>curl -X POST "http://localhost:3000/api/shifts" -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" -d '{"fkShow":10,"type":"bar","maxUsers":2,"startTime":"20:00","endTime":"22:00","indexForType":0}'</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Subscribe extra time</td>
+                        <td><code>curl -X POST "http://localhost:3000/api/subscribeUserToExtraTime" -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" -d '{"idUser":1,"type":"opening","fkShow":10}'</code>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tips</h3>
+            <div class="note">Add <code>-v</code> to curl to see request/response details.</div>
+            <pre>curl -v -X GET "http://localhost:3000/api/users" -H "Authorization: Bearer &lt;token&gt;"</pre>
+
+            <div class="note">Add <code>| jq</code> to format JSON output.</div>
+            <pre>curl -X GET "http://localhost:3000/api/users" -H "Authorization: Bearer &lt;token&gt;" | jq</pre>
+        </section>
+    </main>
+</body>
+
+</html>
